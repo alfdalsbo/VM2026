@@ -100,14 +100,14 @@ npm run test:e2e
 
 ## Manuell GitHub-sync etter mesterskapet
 
-Den automatiske GitHub-synken ble stanset etter mesterskapet. Workflowen `.github/workflows/sync-world-cup.yml` kan nå bare kjøres manuelt. For en manuell kjøring må GitHub-repoet ha en Actions secret med samme verdi som Vercel-miljøvariabelen `CRON_SECRET`. Vercel Cron står fortsatt som daglig sikkerhetskall i den eksisterende driftskonfigurasjonen.
+Den automatiske GitHub-synken ble stanset etter mesterskapet. Workflowen `.github/workflows/sync-world-cup.yml` kan nå bare kjøres manuelt. For en manuell kjøring må GitHub-repoet ha en Actions secret med samme verdi som Vercel-miljøvariabelen `CRON_SECRET`. Vercel kaller fortsatt endepunktet daglig kl. 04.11 UTC i juni og juli. Selve synkroniseringen er avgrenset til 10. juni kl. 00.00 til og med 21. juli kl. 06.00 UTC i 2026. Utenfor dette tidsrommet gir vanlige kall `status: "skipped"`. En grønn kjøring kan dermed bety at ingen data ble hentet.
 
 ```bash
 gh auth login
 gh secret set CRON_SECRET --repo alfdalsbo/VM2026
 ```
 
-Lim inn samme hemmelighet som ligger i Vercel. Workflowen kan også kjøres manuelt fra fanen Actions i GitHub. Velg `force` når du vil hente lag/troppdata utenfor VM-vinduet.
+Lim inn samme hemmelighet som ligger i Vercel. Workflowen kan også kjøres manuelt fra fanen Actions i GitHub. **Vær forsiktig med `force`.** Valget omgår tidsgrensen og kan erstatte manuelt registrerte kampresultater med FIFA-resultater. La det stå av med mindre denne oppdateringen er ønsket.
 
 ## Utslagsrunder
 

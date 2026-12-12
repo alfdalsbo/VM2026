@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Kjør sync utenfor VM-vinduet og oppdater lag/tropper nå"
+        description: "Omgå VM-vinduet og hent nye data. Kan overskrive manuelt registrerte kampresultater."
         required: false
         type: boolean
         default: false
